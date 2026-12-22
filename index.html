@@ -244,7 +244,7 @@ details.guide[open] summary::after{content:"⌃"}
 #bgHtml{overflow:hidden}
 #bgHtml [data-layer="top"]{z-index:60!important}
 #deco{z-index:40;pointer-events:none}
-#content{position:absolute;left:0;top:0;right:0;bottom:0;padding:var(--pad);display:flex;flex-direction:column;z-index:50}
+#content{position:absolute;left:0;top:0;right:0;bottom:0;padding:calc(var(--pad) + var(--padt,0px)) var(--pad) calc(var(--pad) + var(--padb,0px));display:flex;flex-direction:column;z-index:50}
 #card.fit #content{position:relative;min-height:var(--cmin)}
 .cwrap{flex:1;display:flex;flex-direction:column;min-height:0;gap:var(--mgap)}
 .cwrap.p-bottom{flex-direction:column-reverse}
@@ -669,7 +669,7 @@ function DEF(){return{
   tcMode:'custom', textColor:'#5b4330', sysBg:'rgba(91,67,48,0.08)', quoteColor:'#CCD5AE',
   hl1:'#FFEB3B', hl1a:48, hl2:'#CCD5AE', hl2a:48, c1:'#D4A373', c2:'#5C9BD5',
   border:'none', borderColor:'#5b4330', emoji:'♡', cornerText:'',
-  ratio:'3:4', fitText:false, width:1200, cols:'1', indent:false, pad:90,
+  ratio:'3:4', fitText:false, padT:0, padB:0, width:1200, cols:'1', indent:false, pad:90,
   bg:{type:'pattern', color:'#FEFAE0', g1:'#FAEDCD', g2:'#E9EDC9', gKind:'linear', gAngle:135,
       pType:'check', pColor:'#CCD5AE', pSize:28, pAlpha:30,
       img:'', imgBlur:0, imgZoom:100, imgX:50, imgY:50, ovColor:'#ffffff', ovAlpha:45, html:'',
@@ -1144,13 +1144,13 @@ function render(){
   prepBgHtml();
   const c=$('#card'),W=S.width,H=cardH();
   c.style.width=W+'px';const fitM=S.fitText===true||S.fitText==='true'?'auto':S.fitText==='grow'?'grow':'';c.classList.toggle('fit',!!fitM);c.style.height=fitM?'auto':H+'px';
-  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?0:H)+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
+  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--padt':(S.padT||0)+'px','--padb':(S.padB||0)+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?0:H)+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
   for(const k in v)c.style.setProperty(k,v[k]);
   const st=S.stretch/100,isNovel=S.cols==='novel';
   const cls=['ctext','th-'+S.theme,S.justify?'jus':'',S.indent?'ind':'',isNovel?'novel':''].join(' ');
   const textBlock=`<div class="stretch" style="width:${(100/st).toFixed(3)}%;transform:scaleX(${st})"><div class="${cls}" style="column-count:${S.cols==='1'?1:2}">${isNovel?'<span class="novel-line"></span>':''}${bodyHTML()}</div></div>`;
   const cxo=cxOn();
-  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
+  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;margin-top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
   if(!cxo&&S.bg.type==='html'){const bh=$('#bgHtml');bh.innerHTML=BGH.body;
     if(fitM){const els=[...bh.children];if(els.length===1){const r=els[0];if(r.offsetHeight<bh.clientHeight-1){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','100%','important')}if(r.offsetWidth<bh.clientWidth-1)r.style.setProperty('width','100%','important')}}}
   if(!cxo&&S.bg.type==='image'&&S.bg.img){
@@ -1313,6 +1313,8 @@ sec('set','card','캔버스','02',`
   ${seg('단','cols',[['1','1단'],['2','2단'],['novel','소설형']])}
   ${chk('첫 줄 들여쓰기','indent')}
   ${rng('캔버스 전체 여백','pad',0,240,2,'px')}
+  ${rng('위 여백 더하기','padT',-200,600,2,'px')}${rng('아래 여백 더하기','padB',-200,600,2,'px')}
+  <div class="help">배경 HTML 위·아래 장식(창 머리, 하단 바 등)에 글이 겹치면 여기를 늘려요. 세로 맞추기 모드에서는 늘린 만큼 글이 장식 안쪽에서 끝나고, 넘치면 캔버스가 늘어나요.</div>
 `)+
 sec('set','bg','배경','03',`
   ${seg('유형','bg.type',[['solid','단색'],['gradient','그라데이션'],['pattern','패턴'],['image','이미지'],['html','HTML']])}
