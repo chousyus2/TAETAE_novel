@@ -669,7 +669,7 @@ function DEF(){return{
   tcMode:'custom', textColor:'#5b4330', sysBg:'rgba(91,67,48,0.08)', quoteColor:'#CCD5AE',
   hl1:'#FFEB3B', hl1a:48, hl2:'#CCD5AE', hl2a:48, c1:'#D4A373', c2:'#5C9BD5',
   border:'none', borderColor:'#5b4330', emoji:'♡', cornerText:'',
-  ratio:'3:4', fitText:false, padT:0, padB:0, width:1200, cols:'1', indent:false, pad:90,
+  ratio:'3:4', fitText:false, padT:0, padB:0, extraH:0, width:1200, cols:'1', indent:false, pad:90,
   bg:{type:'pattern', color:'#FEFAE0', g1:'#FAEDCD', g2:'#E9EDC9', gKind:'linear', gAngle:135,
       pType:'check', pColor:'#CCD5AE', pSize:28, pAlpha:30,
       img:'', imgBlur:0, imgZoom:100, imgX:50, imgY:50, ovColor:'#ffffff', ovAlpha:45, html:'',
@@ -1134,7 +1134,7 @@ function fitLock(){const l=$('#card .lk-list');if(!l)return;const lb=l.getBoundi
 
 /* render */
 const RATIOS={'1:1':1,'4:5':1.25,'16:9':9/16,'3:1':1/3,'9:16':16/9,'3:4':4/3};
-const cardH=()=>Math.round(S.width*(RATIOS[S.ratio]||4/3));
+const cardH=()=>Math.round(S.width*(RATIOS[S.ratio]||4/3))+(+S.extraH||0);
 const ffOf0=f=>({__user:`'UserFont','Pretendard',sans-serif`,'Nanum Myeongjo':`'Nanum Myeongjo',serif`,'Nanum Gothic':`'Nanum Gothic',sans-serif`,Paperlogy:`'Paperlogy','Pretendard',sans-serif`}[f]||`'Pretendard',sans-serif`);
 const ffOf=f=>(S.enFont&&S.enFont!=='none'?`'${S.enFont}',`:'')+ffOf0(f);
 const bubVars=()=>S.theme==='timeline'?[S.tlFs??76,S.tlMax??90]:S.theme==='game'?[S.gmFs??90,S.gmMax??100]:[S.bubbleFs??76,S.bubbleMax??64];
@@ -1144,7 +1144,7 @@ function render(){
   prepBgHtml();
   const c=$('#card'),W=S.width,H=cardH();
   c.style.width=W+'px';const fitM=S.fitText===true||S.fitText==='true'?'auto':S.fitText==='grow'?'grow':'';c.classList.toggle('fit',!!fitM);c.style.height=fitM?'auto':H+'px';
-  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--padt':(S.padT||0)+'px','--padb':(S.padB||0)+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?0:H)+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
+  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--padt':(S.padT||0)+'px','--padb':(S.padB||0)+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?(+S.extraH||0):H)+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
   for(const k in v)c.style.setProperty(k,v[k]);
   const st=S.stretch/100,isNovel=S.cols==='novel';
   const cls=['ctext','th-'+S.theme,S.justify?'jus':'',S.indent?'ind':'',isNovel?'novel':''].join(' ');
@@ -1308,6 +1308,8 @@ sec('set','card','캔버스','02',`
   ${seg('비율','ratio',[['1:1','1:1'],['4:5','4:5'],['3:4','3:4'],['9:16','9:16'],['16:9','16:9'],['3:1','3:1']])}
   ${seg('크기 방식','fitText',[['false','가로 고정 (비율 그대로)'],['grow','가로 고정 + 세로 글 길이에 맞추기'],['true','글 길이에 맞추기']])}
   ${rng('가로 폭','width',600,1800,20,'px')}
+  ${rng('세로 길이 더하기','extraH',0,3000,10,'px')}
+  <div class="help">캔버스 세로 길이를 직접 늘려요. 비율 크기에 이 길이만큼 더해지고, HTML 배경도 같이 늘어나요.</div>
   <div class="note">가로 1200 · 3:4면 1200×1600이에요.<br>· <b>가로 고정 + 세로 글 길이에 맞추기</b>: 비율 크기가 최소 크기이고, 글이 더 길면 세로만 늘어나요. HTML 배경도 같이 세로로 늘어나요.<br>· <b>글 길이에 맞추기</b>: 비율과 상관없이 글 길이만큼만 세로 크기가 정해져요.</div>
   <h4>단 나누기</h4>
   ${seg('단','cols',[['1','1단'],['2','2단'],['novel','소설형']])}
