@@ -245,7 +245,7 @@ details.guide[open] summary::after{content:"⌃"}
 #bgHtml [data-layer="top"]{z-index:60!important}
 #deco{z-index:40;pointer-events:none}
 #content{position:absolute;left:0;top:0;right:0;bottom:0;padding:var(--pad);display:flex;flex-direction:column;z-index:50}
-#card.fit #content{position:relative;min-height:var(--minh)}
+#card.fit #content{position:relative;min-height:var(--cmin)}
 .cwrap{flex:1;display:flex;flex-direction:column;min-height:0;gap:var(--mgap)}
 .cwrap.p-bottom{flex-direction:column-reverse}
 .cwrap.p-left{flex-direction:row}
@@ -1143,20 +1143,21 @@ function render(){
   htmlN=0;
   prepBgHtml();
   const c=$('#card'),W=S.width,H=cardH();
-  c.style.width=W+'px';c.classList.toggle('fit',S.fitText);c.style.height=S.fitText?'auto':H+'px';
-  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--fc':S.borderColor,'--minh':H+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
+  c.style.width=W+'px';const fitM=S.fitText===true||S.fitText==='true'?'auto':S.fitText==='grow'?'grow':'';c.classList.toggle('fit',!!fitM);c.style.height=fitM?'auto':H+'px';
+  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?0:H)+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
   for(const k in v)c.style.setProperty(k,v[k]);
   const st=S.stretch/100,isNovel=S.cols==='novel';
   const cls=['ctext','th-'+S.theme,S.justify?'jus':'',S.indent?'ind':'',isNovel?'novel':''].join(' ');
   const textBlock=`<div class="stretch" style="width:${(100/st).toFixed(3)}%;transform:scaleX(${st})"><div class="${cls}" style="column-count:${S.cols==='1'?1:2}">${isNovel?'<span class="novel-line"></span>':''}${bodyHTML()}</div></div>`;
   const cxo=cxOn();
   c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
-  if(!cxo&&S.bg.type==='html')$('#bgHtml').innerHTML=BGH.body;
+  if(!cxo&&S.bg.type==='html'){const bh=$('#bgHtml');bh.innerHTML=BGH.body;
+    if(fitM){const els=[...bh.children];if(els.length===1){const r=els[0];if(r.offsetHeight<bh.clientHeight-1){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','100%','important')}if(r.offsetWidth<bh.clientWidth-1)r.style.setProperty('width','100%','important')}}}
   if(!cxo&&S.bg.type==='image'&&S.bg.img){
     const realH=c.offsetHeight;
     (async()=>{if(bgDims.src!==S.bg.img){const im=await loadImg(S.bg.img);bgDims={w:im.naturalWidth,h:im.naturalHeight,src:S.bg.img}}const u=await blurred();const l=$('#bgLayer');if(l)l.style.cssText=`background-color:${S.bg.color};background-image:url(${u});`+bgImgPos(W,realH)})().catch(()=>{});
   }
-  if(!S.fitText){const ct=$('#content');$('#ovWarn').hidden=!(ct.scrollHeight>ct.clientHeight+2)}else $('#ovWarn').hidden=true;
+  if(!fitM){const ct=$('#content');$('#ovWarn').hidden=!(ct.scrollHeight>ct.clientHeight+2)}else $('#ovWarn').hidden=true;
   if(S.concept==='lock')fitLock();
   if(SCROLLERS.includes(S.concept))fitConcept();
   refreshStickers();fit();
@@ -1304,11 +1305,10 @@ sec('set','type','타이포','01',`
   <div class="note">글자색은 툴바의 H 옆 ⌄, 형광펜은 A 옆 ⌄에서 바꿔요.</div>`)+
 sec('set','card','캔버스','02',`
   <h4>캔버스 비율</h4>
-  ${seg('비율','ratio',[['1:1','1:1'],['4:5','4:5'],['16:9','16:9'],['3:4','3:4']])}
-  ${seg('레이아웃 프리셋','ratio',[['3:1','헤더 3:1'],['9:16','스토리 9:16'],['3:4','포토카드 3:4']])}
-  ${seg('크기 방식','fitText',[['false','가로 고정 (비율 그대로)'],['true','글 길이에 맞추기']])}
+  ${seg('비율','ratio',[['1:1','1:1'],['4:5','4:5'],['3:4','3:4'],['9:16','9:16'],['16:9','16:9'],['3:1','3:1']])}
+  ${seg('크기 방식','fitText',[['false','가로 고정 (비율 그대로)'],['grow','가로 고정 + 세로 글 길이에 맞추기'],['true','글 길이에 맞추기']])}
   ${rng('가로 폭','width',600,1800,20,'px')}
-  <div class="note">가로 1200 · 3:4면 1200×1600이에요. "글 길이에 맞추기"를 고르면 글이 길 때 세로가 늘어나요.</div>
+  <div class="note">가로 1200 · 3:4면 1200×1600이에요.<br>· <b>가로 고정 + 세로 글 길이에 맞추기</b>: 비율 크기가 최소 크기이고, 글이 더 길면 세로만 늘어나요. HTML 배경도 같이 세로로 늘어나요.<br>· <b>글 길이에 맞추기</b>: 비율과 상관없이 글 길이만큼만 세로 크기가 정해져요.</div>
   <h4>단 나누기</h4>
   ${seg('단','cols',[['1','1단'],['2','2단'],['novel','소설형']])}
   ${chk('첫 줄 들여쓰기','indent')}
