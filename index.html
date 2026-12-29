@@ -1183,8 +1183,8 @@ function memoPattern(){const b=S.bg,col=b.memoPatColor||'#2f6fd6',a=(+b.memoPatA
   h+=`<span style="position:absolute;left:-12%;bottom:-18%;width:62%;aspect-ratio:1;border-radius:50%;background:${col};opacity:${(a*.28).toFixed(3)}"></span>`;
   h+=`<span style="position:absolute;right:-8%;top:-10%;width:34%;aspect-ratio:1;border-radius:50%;background:${col};opacity:${(a*.18).toFixed(3)}"></span>`;
   const clusters=[[8,7],[90,9],[86,90],[12,62],[94,52]];
-  clusters.forEach(([cx,cy])=>{for(let i=0;i<6;i++)h+=blob((cx+(rn()-.5)*12).toFixed(1),(cy+(rn()-.5)*8).toFixed(1),(8+rn()*22).toFixed(1),(a*(.55+rn()*.45)).toFixed(2))});
-  for(let i=0;i<10;i++)h+=blob((rn()*100).toFixed(1),(rn()*100).toFixed(1),(5+rn()*9).toFixed(1),(a*.5).toFixed(2));
+  clusters.forEach(([cx,cy])=>{for(let i=0;i<3;i++)h+=blob((cx+(rn()-.5)*12).toFixed(1),(cy+(rn()-.5)*8).toFixed(1),(8+rn()*22).toFixed(1),(a*(.55+rn()*.45)).toFixed(2))});
+  for(let i=0;i<4;i++)h+=blob((rn()*100).toFixed(1),(rn()*100).toFixed(1),(5+rn()*9).toFixed(1),(a*.5).toFixed(2));
   return `<div id="memoPat" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">${h}</div>`}
 function memoHTML(){const b=S.bg,i=+b.memoInset||0,r=+b.memoRadius||0;
   const mask=b.memoEdge?`-webkit-mask:radial-gradient(circle at 50% 100%,transparent 9px,#000 9.5px) 0 100%/26px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 17px) no-repeat;mask:radial-gradient(circle at 50% 100%,transparent 9px,#000 9.5px) 0 100%/26px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 17px) no-repeat;`:'';
