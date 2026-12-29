@@ -592,14 +592,15 @@ mark.hl2{background:var(--hl2);color:inherit;padding:0 .1em;border-radius:.12em}
 .ig-post{display:flex;flex-direction:column;border-radius:1.1em;overflow:hidden;box-shadow:0 .5em 1.4em rgba(30,40,50,.16);flex:1}
 .ig-hd{display:flex;align-items:center;gap:.55em;padding:.7em .9em;flex:none}
 .ig-av{width:2em;height:2em;border-radius:50%;flex:none;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8em;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
-.ig-hn{display:flex;flex-direction:column;line-height:1.25}.ig-hn b{font-size:.72em}.ig-hn span{font-size:.55em;color:#555}
+.ig-post{color:var(--igk)}
+.ig-hn{display:flex;flex-direction:column;line-height:1.25}.ig-hn b{font-size:.72em}.ig-hn span{font-size:.55em;color:var(--igs)}
 .ig-more{margin-left:auto;font-weight:900;letter-spacing:.05em}
 .ig-img{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;background-repeat:no-repeat}
 .ig-ex{font-size:var(--fs);color:var(--tc);font-family:var(--ff);line-height:var(--lh);letter-spacing:var(--ls)}
 .ig-ic{display:flex;align-items:center;gap:.75em;padding:.6em .9em .2em;flex:none}
-.ig-ic svg{width:1.3em;height:1.3em;fill:none;stroke:#1d1d1f;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.ig-ic svg{width:1.3em;height:1.3em;fill:none;stroke:var(--igk);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 .ig-ic i{flex:1}
-.ig-ft{padding:.1em .9em .9em;font-size:.68em;line-height:1.55;flex:none}.ig-ft span{display:block;color:#888;font-size:.85em}
+.ig-ft{padding:.1em .9em .9em;font-size:.68em;line-height:1.55;flex:none}.ig-ft span{display:block;color:var(--igs);font-size:.85em}
 /* concept picker */
 .cxgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
 .cxgrid button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3}
@@ -679,7 +680,7 @@ function DEF(){return{
   theme:'messenger', showName:true, showAvatar:true, bubbleRadius:14, bubGap:0, bubbleFs:76, bubbleMax:64, tlFs:76, tlMax:90, gmFs:90, gmMax:100,
   profiles:[PROFILE('서태건','L','#ffffff','#5b4330'),PROFILE('백차영','R','#CCD5AE','#3f4a28'),PROFILE('레오 바렌티','L','#FAEDCD','#6b4a2a'),PROFILE('플로렌스 로세티','R','#E9EDC9','#44502c'),{...PROFILE('엑스트라','L','#ffffff','#5b4330'),extra:true,avColor:'#b8c4d6'}],
   stickers:[],
-  vAlign:'top', tx:0, ty:0, tw:0, enFont:'none', concept:'none', cx:{}, cxScale:140, cxUseBg:false, justify:false, font:'Pretendard', customFont:null, fontSize:24, letter:0, stretch:100, lh:1.75,
+  vAlign:'top', tx:0, ty:0, tw:0, autoAvoid:true, enFont:'none', concept:'none', cx:{}, cxScale:140, cxUseBg:false, justify:false, font:'Pretendard', customFont:null, fontSize:24, letter:0, stretch:100, lh:1.75,
   tcMode:'custom', textColor:'#5b4330', sysBg:'rgba(91,67,48,0.08)', quoteColor:'#CCD5AE',
   hl1:'#FFEB3B', hl1a:48, hl2:'#CCD5AE', hl2a:48, c1:'#D4A373', c2:'#5C9BD5',
   border:'none', borderColor:'#5b4330', emoji:'♡', cornerText:'',
@@ -687,7 +688,7 @@ function DEF(){return{
   bg:{type:'pattern', color:'#FEFAE0', g1:'#FAEDCD', g2:'#E9EDC9', gKind:'linear', gAngle:135,
       pType:'check', pColor:'#CCD5AE', pSize:28, pAlpha:30,
       img:'', imgBlur:0, imgZoom:100, imgX:50, imgY:50, ovColor:'#ffffff', ovAlpha:45, dim:0, html:'',
-      memo:false, memoColor:'#f6f1e3', memoInset:90, memoRadius:22, memoEdge:true, memoTitle:'', memoTitleColor:'#4a7aa3',
+      memo:false, memoPat:false, memoPatColor:'#2f6fd6', memoPatA:35, memoColor:'#f6f1e3', memoInset:90, memoRadius:22, memoEdge:true, memoTitle:'', memoTitleColor:'#4a7aa3',
       dTone:'light', dPoint:'#D4A373', dText:'TAE❣TAE', dSearchOn:true, dSearch:'TAE❣TAE excerpt'},
   exportScale:'1'
 };}
@@ -701,7 +702,7 @@ const RECO=[
   {n:'추천 1 · 티그린 메신저',d:'체크 배경 + 말풍선',bg:'#FEFAE0',p:{theme:'messenger',font:'Pretendard',textColor:'#5b4330',tcMode:'custom',bg:{type:'pattern',color:'#FEFAE0',pType:'check',pColor:'#CCD5AE',pSize:28,pAlpha:30},profiles:[{bubble:'#ffffff',color:'#5b4330'},{bubble:'#CCD5AE',color:'#3f4a28'}],border:'none'}},
   {n:'추천 2 · 파파야 타임라인',d:'그라데이션 + 타임라인',bg:'#FAEDCD',p:{theme:'timeline',font:'Pretendard',textColor:'#5b4330',tcMode:'custom',bg:{type:'gradient',g1:'#FAEDCD',g2:'#FEFAE0',gKind:'linear',gAngle:160},profiles:[{bubble:'#ffffff',color:'#5b4330'},{bubble:'#E9EDC9',color:'#3f4a28'}],border:'basic',borderColor:'#D4A373'}},
   {n:'추천 3 · 브론즈 게임창',d:'도트 배경 + 게임 대화창',bg:'#E9EDC9',p:{theme:'game',font:'Paperlogy',textColor:'#5b4330',tcMode:'custom',bg:{type:'pattern',color:'#E9EDC9',pType:'dot',pColor:'#D4A373',pSize:30,pAlpha:35},profiles:[{bubble:'#FEFAE0',color:'#5b4330'},{bubble:'#ffffff',color:'#5b4330'}],border:'none'}},
-  {n:'추천 4 · 블러 메모장',d:'흐린 사진 배경 + 가운데 메모장',bg:'#cfe1e8',p:{theme:'messenger',font:'Pretendard',textColor:'#3d6a8f',tcMode:'custom',pad:170,bg:{type:'image',color:'#cfe1e8',imgBlur:16,dim:10,ovAlpha:0,memo:true,memoColor:'#f6f1e3',memoInset:90,memoRadius:22,memoEdge:true,memoTitle:'seaside memo',memoTitleColor:'#4a7aa3'},profiles:[{bubble:'#ffffff',color:'#3d6a8f'},{bubble:'#d7e7ef',color:'#2f5677'}]}}
+  {n:'추천 4 · 블러 메모장',d:'흐린 사진 배경 + 가운데 메모장',bg:'#cfe1e8',p:{theme:'messenger',font:'Pretendard',textColor:'#3d6a8f',tcMode:'custom',pad:170,bg:{type:'image',color:'#cfe1e8',imgBlur:16,dim:10,ovAlpha:0,memo:true,memoPat:true,memoPatColor:'#2f6fd6',memoPatA:35,memoColor:'#f6f1e3',memoInset:90,memoRadius:22,memoEdge:true,memoTitle:'seaside memo',memoTitleColor:'#4a7aa3'},profiles:[{bubble:'#ffffff',color:'#3d6a8f'},{bubble:'#d7e7ef',color:'#2f5677'}]}}
 ];
 
 let S=DEF(),zoom=1,zoomMode='fit',selStk=-1,preview=false,mode='ex';
@@ -817,8 +818,12 @@ let blurCache={key:'',url:''},bgDims={w:0,h:0,src:''};
 async function blurred(){
   const b=S.bg;if(!b.img)return'';if(!b.imgBlur)return b.img;
   const key=b.img.length+'|'+b.img.slice(-40)+'|'+b.imgBlur;if(blurCache.key===key)return blurCache.url;
-  const im=await loadImg(b.img);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');
-  x.drawImage(im,0,0);x.filter=`blur(${b.imgBlur*Math.max(1,im.naturalWidth/S.width)}px)`;x.drawImage(im,0,0);
+  const im=await loadImg(b.img);const W0=Math.min(1600,im.naturalWidth),H0=Math.round(im.naturalHeight*W0/im.naturalWidth);
+  const k=Math.max(2,b.imgBlur*1.6),sw=Math.max(6,Math.round(W0/k)),sh=Math.max(6,Math.round(H0/k));
+  const a=document.createElement('canvas');a.width=sw;a.height=sh;const ax=a.getContext('2d');ax.imageSmoothingQuality='high';ax.drawImage(im,0,0,sw,sh);
+  let cur=a;while(cur.width*2<W0){const n=document.createElement('canvas');n.width=cur.width*2;n.height=cur.height*2;const nx=n.getContext('2d');nx.imageSmoothingQuality='high';nx.drawImage(cur,0,0,n.width,n.height);cur=n}
+  const c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');x.imageSmoothingQuality='high';const e=Math.round(W0/sw*1.5);
+  if('filter' in x)x.filter=`blur(${Math.round(W0/sw*.6)}px)`;x.drawImage(cur,-e,-e,W0+e*2,H0+e*2);
   blurCache={key,url:c.toDataURL('image/jpeg',.92)};return blurCache.url;
 }
 function bgImgPos(W,H){
@@ -1017,7 +1022,7 @@ const CX=[
   f:[['photo','배경 사진','img',''],['dim','배경 밝기 (−어둡게 / +밝게)','range',0,-80,80,''],['time','시계','text','22:17'],['date','날짜','text','11월 22일 일요일'],['app','앱 이름','text','메시지'],['accent','앱 아이콘 색','color','#34c759']],
   sample:`[2] 창문 열어 봐 비 와 <[지금]>\n[2] 우산 있어? <[2분 전]>\n[1] 도윤아 별 거 아니었어. <[5분 전]>`},
  {k:'insta',n:'📷 인스타풍',help:'게시물 사진 칸 안에 <b>발췌 본문·채팅이 그대로</b> 들어가요. 글꼴·글자색·채팅 테마는 설정·채팅 탭을 따라가요. 뒤쪽 배경 사진은 흐리게 깔리고 밝기를 조절할 수 있어요.',
-  f:[['bgPhoto','뒤쪽 배경 사진','img',''],['blur','배경 블러','range',14,0,40,'px'],['dim','배경 밝기 (−어둡게 / +밝게)','range',0,-80,80,''],['who','작성자 프로필 (1~5)','text','1'],['handle','아이디','text','taetae_log'],['place','위치','text',''],['frame','틀 색','color','#ffffff'],['card','사진 칸 바탕색','color','#f6f1e3'],['cardPhoto','사진 칸 배경 사진','img',''],['inset','사진 칸 안쪽 여백','range',40,0,160,'px'],['likes','좋아요','text','좋아요 1,231개'],['caption','본문 글','text',''],['date','날짜','text','12월 30일']],
+  f:[['bgPhoto','뒤쪽 배경 사진','img',''],['blur','배경 블러','range',14,0,40,'px'],['dim','배경 밝기 (−어둡게 / +밝게)','range',0,-80,80,''],['who','작성자 프로필 (1~5)','text','1'],['handle','아이디','text','taetae_log'],['place','위치','text',''],['outer','캔버스 바깥 여백','range',36,0,200,'px'],['frame','틀 색','color','#ffffff'],['ink','아이디·아이콘·좋아요 글자색','color','#1d1d1f'],['sub','위치·날짜 글자색','color','#8a8a8a'],['card','사진 칸 바탕색','color','#f6f1e3'],['cardPhoto','사진 칸 배경 사진','img',''],['inset','사진 칸 안쪽 여백','range',40,0,160,'px'],['likes','좋아요','text','좋아요 1,231개'],['caption','본문 글','text',''],['date','날짜','text','12월 30일']],
   sample:`# SUMMER MOVIE NIGHT\n[1] 오늘 밤 바다 보러 갈래?\n[2] 지금? <[오후 11:42]>\n[1] 응. 파도 소리 듣고 싶어.`}
 ];
 const CXM=Object.fromEntries(CX.map(c=>[c.k,c]));
@@ -1150,7 +1155,7 @@ const CXR={
 };
 CXR.insta=function(c){const who=S.profiles[Math.max(0,Math.min(4,(parseInt(c.who)||1)-1))],cp=cxImg(c.cardPhoto);
   const ico=`<span class="ig-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.3-3.6A8 8 0 1 1 8.6 19z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><i></i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span>`;
-  return `<div class="cx cx-ig"><div class="ig-post" style="background:${c.frame}"><div class="ig-hd">${cxAv(who,'ig-av')}<div class="ig-hn"><b>${inline(c.handle||who.name)}</b>${c.place?`<span>${inline(c.place)}</span>`:''}</div><span class="ig-more">···</span></div><div class="ig-img" style="background-color:${c.card};${cp?`background-image:url(${cp.src});${fpos(cp)};background-size:cover`:''};padding:${+c.inset||0}px"${cp?' data-img="cx:insta:cardPhoto"':''}><div class="ig-ex ctext th-${S.theme}">${bodyHTML()}</div></div>${ico}<div class="ig-ft">${c.likes?`<b>${inline(c.likes)}</b>`:''}${c.caption?`<div><b>${inline(c.handle||who.name)}</b> ${inline(c.caption)}</div>`:''}${c.date?`<span>${inline(c.date)}</span>`:''}</div></div></div>`};
+  return `<div class="cx cx-ig" style="--igk:${c.ink||'#1d1d1f'};--igs:${c.sub||'#8a8a8a'}"><div class="ig-post" style="background:${c.frame}"><div class="ig-hd">${cxAv(who,'ig-av')}<div class="ig-hn"><b>${inline(c.handle||who.name)}</b>${c.place?`<span>${inline(c.place)}</span>`:''}</div><span class="ig-more">···</span></div><div class="ig-img" style="background-color:${c.card};${cp?`background-image:url(${cp.src});${fpos(cp)};background-size:cover`:''};padding:${+c.inset||0}px"${cp?' data-img="cx:insta:cardPhoto"':''}><div class="ig-ex ctext th-${S.theme}">${bodyHTML()}</div></div>${ico}<div class="ig-ft">${c.likes?`<b>${inline(c.likes)}</b>`:''}${c.caption?`<div><b>${inline(c.handle||who.name)}</b> ${inline(c.caption)}</div>`:''}${c.date?`<span>${inline(c.date)}</span>`:''}</div></div></div>`};
 function conceptHTML(){const k=S.concept,c=(S.cx||{})[k]||{};const r=CXR[k];return r?r(c,parse(S.text)):''}
 function fitLock(){const l=$('#card .lk-list');if(!l)return;const lb=l.getBoundingClientRect().bottom;l.querySelectorAll('.lk-n').forEach(n=>{n.style.display=''});
   let hide=false;l.querySelectorAll('.lk-n').forEach(n=>{if(hide||n.getBoundingClientRect().bottom>lb+1){hide=true;n.style.display='none'}})}
@@ -1162,9 +1167,25 @@ const ffOf0=f=>({__user:`'UserFont','Pretendard',sans-serif`,'Nanum Myeongjo':`'
 const ffOf=f=>(S.enFont&&S.enFont!=='none'?`'${S.enFont}',`:'')+ffOf0(f);
 const bubVars=()=>S.theme==='timeline'?[S.tlFs??76,S.tlMax??90]:S.theme==='game'?[S.gmFs??90,S.gmMax??100]:[S.bubbleFs??76,S.bubbleMax??64];
 const textColor=()=>S.tcMode==='black'?'#1f1f1f':S.tcMode==='white'?'#ffffff':S.textColor;
+function autoAvoid(c){const ct=$('#content'),bh=$('#bgHtml');if(!ct||!bh||!S.autoAvoid||cxOn()||S.bg.type!=='html'||!bh.firstElementChild)return;
+  const cr=c.getBoundingClientRect(),sc=cr.height/c.offsetHeight||1,W=c.offsetWidth;
+  const measure=()=>{const H=c.offsetHeight;let rt=0,rb=0;bh.querySelectorAll('*').forEach(el=>{if(el.closest('svg')&&el.tagName!=='svg')return;const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    const t=(r.top-cr.top)/sc,b=(r.bottom-cr.top)/sc,w=r.width/sc,h=r.height/sc;if(w<W*.35||h>H*.6)return;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity===0)return;
+    if(t<H*.2&&b<H*.4)rt=Math.max(rt,b);else if(b>H*.8&&t>H*.55)rb=Math.max(rb,H-t)});return [rt,rb]};
+  const base=S.pad,ty=+S.ty||0;let [rt,rb]=measure();
+  const pt=Math.max(base+(+S.padT||0),rt+24-ty),pb=Math.max(base+(+S.padB||0),rb?rb+24:0);
+  ct.style.paddingTop=pt+'px';ct.style.paddingBottom=pb+'px'}
 function fitToAll(c){const ct=$('#content');if(!ct)return;const cr=c.getBoundingClientRect(),sc=cr.height/c.offsetHeight||1;let mb=0;
   ct.querySelectorAll('*').forEach(el=>{const r=el.getBoundingClientRect();if(r.height>0)mb=Math.max(mb,(r.bottom-cr.top)/sc)});
   const pb=parseFloat(getComputedStyle(ct).paddingBottom)||0,need=Math.ceil(mb+pb);if(need>ct.offsetHeight+1)ct.style.minHeight=need+'px'}
+function memoPattern(){const b=S.bg,col=b.memoPatColor||'#2f6fd6',a=(+b.memoPatA||35)/100,rn=sRand(2026);let h='';
+  const blob=(x,y,r,o)=>`<span style="position:absolute;left:${x}%;top:${y}%;width:${r}px;height:${(r*(.75+rn()*.5)).toFixed(1)}px;border-radius:${45+rn()*20|0}% ${55-rn()*15|0}% ${50+rn()*15|0}% ${45+rn()*15|0}%;background:${col};opacity:${o};transform:translate(-50%,-50%) rotate(${rn()*180|0}deg)"></span>`;
+  h+=`<span style="position:absolute;left:-12%;bottom:-18%;width:62%;aspect-ratio:1;border-radius:50%;background:${col};opacity:${(a*.28).toFixed(3)}"></span>`;
+  h+=`<span style="position:absolute;right:-8%;top:-10%;width:34%;aspect-ratio:1;border-radius:50%;background:${col};opacity:${(a*.18).toFixed(3)}"></span>`;
+  const clusters=[[8,7],[90,9],[86,90],[12,62],[94,52]];
+  clusters.forEach(([cx,cy])=>{for(let i=0;i<6;i++)h+=blob((cx+(rn()-.5)*12).toFixed(1),(cy+(rn()-.5)*8).toFixed(1),(8+rn()*22).toFixed(1),(a*(.55+rn()*.45)).toFixed(2))});
+  for(let i=0;i<10;i++)h+=blob((rn()*100).toFixed(1),(rn()*100).toFixed(1),(5+rn()*9).toFixed(1),(a*.5).toFixed(2));
+  return `<div id="memoPat" style="position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none">${h}</div>`}
 function memoHTML(){const b=S.bg,i=+b.memoInset||0,r=+b.memoRadius||0;
   const mask=b.memoEdge?`-webkit-mask:radial-gradient(circle at 50% 100%,transparent 9px,#000 9.5px) 0 100%/26px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 17px) no-repeat;mask:radial-gradient(circle at 50% 100%,transparent 9px,#000 9.5px) 0 100%/26px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 17px) no-repeat;`:'';
   return `<div id="memoBg" style="position:absolute;inset:${i}px;filter:drop-shadow(0 10px 22px rgba(30,50,70,.18));z-index:2;pointer-events:none"><div style="position:absolute;inset:0;background:${b.memoColor};border-radius:${r}px ${r}px ${b.memoEdge?0:r}px ${b.memoEdge?0:r}px;${mask}"></div>${b.memoTitle?`<div style="position:absolute;left:0;right:0;top:${Math.max(18,Math.round(i*.35))}px;text-align:center;font-family:'Cormorant Garamond','Playfair Display',serif;font-style:italic;font-weight:600;font-size:30px;letter-spacing:.04em;color:${b.memoTitleColor}">${esc(b.memoTitle)}</div>`:''}</div>`}
@@ -1173,13 +1194,14 @@ function render(){
   prepBgHtml();
   const c=$('#card'),W=S.width,H=cardH();
   c.style.width=W+'px';const fitM=S.fitText===true||S.fitText==='true'?'auto':S.fitText==='grow'?'grow':'';c.classList.toggle('fit',!!fitM);c.style.height=fitM?'auto':H+'px';
-  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':S.pad+'px','--padt':(S.padT||0)+'px','--padb':(S.padB||0)+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?(+S.extraH||0):H)+'px','--cxh':Math.max(0,(fitM==='auto'?(+S.extraH||0):H)-S.pad*2-(+S.padT||0)-(+S.padB||0))+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
+  const padE=cxOn()&&S.concept==='insta'?(+((S.cx.insta||{}).outer??36)):S.pad;
+  const v={'--ff':ffOf(S.font),'--fs':S.fontSize+'px','--lh':S.lh,'--ls':S.letter+'px','--tc':textColor(),'--hl1':rgba(S.hl1,S.hl1a/100),'--hl2':rgba(S.hl2,S.hl2a/100),'--c1':S.c1,'--c2':S.c2,'--sysbg':S.sysBg,'--qc':S.quoteColor||'#CCD5AE','--br':S.bubbleRadius+'px','--bfs':bubVars()[0]+'%','--bmw':bubVars()[1]+'%','--pad':padE+'px','--padt':(S.padT||0)+'px','--padb':(S.padB||0)+'px','--fc':S.borderColor,'--minh':H+'px','--cmin':(fitM==='auto'?(+S.extraH||0):H)+'px','--cxh':Math.max(0,(fitM==='auto'?(+S.extraH||0):H)-padE*2-(+S.padT||0)-(+S.padB||0))+'px','--cxs':(S.cxScale||140)+'%','--bgap':(S.bubGap||0)+'px','--mgap':(mainPhoto()?S.main.gap:0)+'px'};
   for(const k in v)c.style.setProperty(k,v[k]);
   const st=S.stretch/100,isNovel=S.cols==='novel';
   const cls=['ctext','th-'+S.theme,S.justify?'jus':'',S.indent?'ind':'',isNovel?'novel':''].join(' ');
   const textBlock=`<div class="stretch" style="width:${(100/st).toFixed(3)}%;transform:scaleX(${st})"><div class="${cls}" style="column-count:${S.cols==='1'?1:2}">${isNovel?'<span class="novel-line"></span>':''}${bodyHTML()}</div></div>`;
   const cxo=cxOn();
-  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}${!cxo&&S.bg.type==='image'&&S.bg.img&&+S.bg.dim?`<div id="bgDim" style="background:${S.bg.dim<0?'#000':'#fff'};opacity:${Math.abs(S.bg.dim)/100}"></div>`:''}${!cxo&&S.bg.memo&&S.bg.type!=='html'?memoHTML():''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;margin-top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
+  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}${!cxo&&S.bg.type==='image'&&S.bg.img&&+S.bg.dim?`<div id="bgDim" style="background:${S.bg.dim<0?'#000':'#fff'};opacity:${Math.abs(S.bg.dim)/100}"></div>`:''}${!cxo&&S.bg.memo&&S.bg.type!=='html'?(S.bg.memoPat?memoPattern():'')+memoHTML():''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;margin-top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
   if(!cxo&&S.bg.type==='html'){const bh=$('#bgHtml');bh.innerHTML=BGH.body;
     if(fitM){const els=[...bh.children];if(els.length===1){const r=els[0];if(r.offsetHeight<bh.clientHeight-1){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','100%','important')}if(r.offsetWidth<bh.clientWidth-1)r.style.setProperty('width','100%','important')}}}
   if(!cxo&&S.bg.type==='image'&&S.bg.img){
@@ -1189,6 +1211,7 @@ function render(){
   if(!fitM){const ct=$('#content');$('#ovWarn').hidden=!(ct.scrollHeight>ct.clientHeight+2)}else $('#ovWarn').hidden=true;
   if(S.concept==='lock'&&!fitM)fitLock();
   if(SCROLLERS.includes(S.concept)&&!fitM)fitConcept();
+  if(fitM)autoAvoid(c);
   if(fitM)fitToAll(c);
   refreshStickers();fit();
 }
@@ -1345,6 +1368,7 @@ sec('set','card','캔버스','02',`
   ${seg('단','cols',[['1','1단'],['2','2단'],['novel','소설형']])}
   ${chk('첫 줄 들여쓰기','indent')}
   ${rng('캔버스 전체 여백','pad',0,240,2,'px')}
+  ${chk('세로 맞추기 모드에서 배경 HTML 장식(머리·하단 바)을 자동으로 피하기','autoAvoid')}
   ${rng('위 여백 더하기','padT',-200,600,2,'px')}${rng('아래 여백 더하기','padB',-200,600,2,'px')}
   <div class="help">배경 HTML 위·아래 장식(창 머리, 하단 바 등)에 글이 겹치면 여기를 늘려요. 세로 맞추기 모드에서는 늘린 만큼 글이 장식 안쪽에서 끝나고, 넘치면 캔버스가 늘어나요.</div>
 `)+
@@ -1373,6 +1397,8 @@ sec('set','bg','배경','03',`
     <div data-when="bg.memo:true">
       ${col('메모장 색','bg.memoColor')}${rng('바깥 여백','bg.memoInset',0,400,2,'px')}${rng('모서리 둥글기','bg.memoRadius',0,80,1,'px')}
       ${chk('아래쪽 우표 테두리','bg.memoEdge')}
+      ${chk('뒷배경에 옅은 무늬 넣기','bg.memoPat')}
+      <div data-when="bg.memoPat:true">${col('무늬 색','bg.memoPatColor')}${rng('무늬 진하기','bg.memoPatA',5,100,1,'%')}</div>
       ${txt('메모장 윗글','bg.memoTitle','비워 두면 없음')}${col('윗글 색','bg.memoTitleColor')}
       <div class="note">글이 메모장 안에 들어오게 하려면 캔버스 전체 여백을 메모장 바깥 여백보다 60~80px 크게 해 주세요.</div>
     </div>
