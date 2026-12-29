@@ -688,7 +688,7 @@ function DEF(){return{
   bg:{type:'pattern', color:'#FEFAE0', g1:'#FAEDCD', g2:'#E9EDC9', gKind:'linear', gAngle:135,
       pType:'check', pColor:'#CCD5AE', pSize:28, pAlpha:30,
       img:'', imgBlur:0, imgZoom:100, imgX:50, imgY:50, ovColor:'#ffffff', ovAlpha:45, dim:0, html:'',
-      memo:false, memoPat:false, memoPatColor:'#2f6fd6', memoPatA:35, memoColor:'#f6f1e3', memoInset:90, memoRadius:22, memoEdge:true, memoTitle:'', memoTitleColor:'#4a7aa3',
+      memo:false, memoPat:false, memoPatColor:'#2f6fd6', memoPatA:28, memoColor:'#f6f1e3', memoInset:90, memoRadius:22, memoEdge:true, memoTitle:'', memoTitleColor:'#4a7aa3',
       dTone:'light', dPoint:'#D4A373', dText:'TAE❣TAE', dSearchOn:true, dSearch:'TAE❣TAE excerpt'},
   exportScale:'1'
 };}
@@ -702,7 +702,7 @@ const RECO=[
   {n:'추천 1 · 티그린 메신저',d:'체크 배경 + 말풍선',bg:'#FEFAE0',p:{theme:'messenger',font:'Pretendard',textColor:'#5b4330',tcMode:'custom',bg:{type:'pattern',color:'#FEFAE0',pType:'check',pColor:'#CCD5AE',pSize:28,pAlpha:30},profiles:[{bubble:'#ffffff',color:'#5b4330'},{bubble:'#CCD5AE',color:'#3f4a28'}],border:'none'}},
   {n:'추천 2 · 파파야 타임라인',d:'그라데이션 + 타임라인',bg:'#FAEDCD',p:{theme:'timeline',font:'Pretendard',textColor:'#5b4330',tcMode:'custom',bg:{type:'gradient',g1:'#FAEDCD',g2:'#FEFAE0',gKind:'linear',gAngle:160},profiles:[{bubble:'#ffffff',color:'#5b4330'},{bubble:'#E9EDC9',color:'#3f4a28'}],border:'basic',borderColor:'#D4A373'}},
   {n:'추천 3 · 브론즈 게임창',d:'도트 배경 + 게임 대화창',bg:'#E9EDC9',p:{theme:'game',font:'Paperlogy',textColor:'#5b4330',tcMode:'custom',bg:{type:'pattern',color:'#E9EDC9',pType:'dot',pColor:'#D4A373',pSize:30,pAlpha:35},profiles:[{bubble:'#FEFAE0',color:'#5b4330'},{bubble:'#ffffff',color:'#5b4330'}],border:'none'}},
-  {n:'추천 4 · 블러 메모장',d:'흐린 사진 배경 + 가운데 메모장',bg:'#cfe1e8',p:{theme:'messenger',font:'Pretendard',textColor:'#3d6a8f',tcMode:'custom',pad:170,bg:{type:'image',color:'#cfe1e8',imgBlur:16,dim:10,ovAlpha:0,memo:true,memoPat:true,memoPatColor:'#2f6fd6',memoPatA:35,memoColor:'#f6f1e3',memoInset:90,memoRadius:22,memoEdge:true,memoTitle:'seaside memo',memoTitleColor:'#4a7aa3'},profiles:[{bubble:'#ffffff',color:'#3d6a8f'},{bubble:'#d7e7ef',color:'#2f5677'}]}}
+  {n:'추천 4 · 블러 메모장',d:'흐린 사진 배경 + 가운데 메모장',bg:'#cfe1e8',p:{theme:'messenger',font:'Pretendard',textColor:'#3d6a8f',tcMode:'custom',pad:170,bg:{type:'image',color:'#cfe1e8',imgBlur:16,dim:10,ovAlpha:0,memo:true,memoPat:true,memoPatColor:'#2f6fd6',memoPatA:28,memoColor:'#f6f1e3',memoInset:90,memoRadius:22,memoEdge:true,memoTitle:'seaside memo',memoTitleColor:'#4a7aa3'},profiles:[{bubble:'#ffffff',color:'#3d6a8f'},{bubble:'#d7e7ef',color:'#2f5677'}]}}
 ];
 
 let S=DEF(),zoom=1,zoomMode='fit',selStk=-1,preview=false,mode='ex';
@@ -1185,10 +1185,10 @@ function memoPattern(){const b=S.bg,col=b.memoPatColor||'#2f6fd6',a=(+b.memoPatA
   const clusters=[[8,7],[90,9],[86,90],[12,62],[94,52]];
   clusters.forEach(([cx,cy])=>{for(let i=0;i<6;i++)h+=blob((cx+(rn()-.5)*12).toFixed(1),(cy+(rn()-.5)*8).toFixed(1),(8+rn()*22).toFixed(1),(a*(.55+rn()*.45)).toFixed(2))});
   for(let i=0;i<10;i++)h+=blob((rn()*100).toFixed(1),(rn()*100).toFixed(1),(5+rn()*9).toFixed(1),(a*.5).toFixed(2));
-  return `<div id="memoPat" style="position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none">${h}</div>`}
+  return `<div id="memoPat" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">${h}</div>`}
 function memoHTML(){const b=S.bg,i=+b.memoInset||0,r=+b.memoRadius||0;
   const mask=b.memoEdge?`-webkit-mask:radial-gradient(circle at 50% 100%,transparent 9px,#000 9.5px) 0 100%/26px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 17px) no-repeat;mask:radial-gradient(circle at 50% 100%,transparent 9px,#000 9.5px) 0 100%/26px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 17px) no-repeat;`:'';
-  return `<div id="memoBg" style="position:absolute;inset:${i}px;filter:drop-shadow(0 10px 22px rgba(30,50,70,.18));z-index:2;pointer-events:none"><div style="position:absolute;inset:0;background:${b.memoColor};border-radius:${r}px ${r}px ${b.memoEdge?0:r}px ${b.memoEdge?0:r}px;${mask}"></div>${b.memoTitle?`<div style="position:absolute;left:0;right:0;top:${Math.max(18,Math.round(i*.35))}px;text-align:center;font-family:'Cormorant Garamond','Playfair Display',serif;font-style:italic;font-weight:600;font-size:30px;letter-spacing:.04em;color:${b.memoTitleColor}">${esc(b.memoTitle)}</div>`:''}</div>`}
+  return `<div id="memoBg" style="position:absolute;inset:${i}px;filter:drop-shadow(0 10px 22px rgba(30,50,70,.18));z-index:2;pointer-events:none"><div style="position:absolute;inset:0;background:${b.memoColor};border-radius:${r}px ${r}px ${b.memoEdge?0:r}px ${b.memoEdge?0:r}px;${mask};overflow:hidden">${b.memoPat?memoPattern():''}</div>${b.memoTitle?`<div style="position:absolute;left:0;right:0;top:${Math.max(18,Math.round(i*.35))}px;text-align:center;font-family:'Cormorant Garamond','Playfair Display',serif;font-style:italic;font-weight:600;font-size:30px;letter-spacing:.04em;color:${b.memoTitleColor}">${esc(b.memoTitle)}</div>`:''}</div>`}
 function render(){
   htmlN=0;
   prepBgHtml();
@@ -1201,7 +1201,7 @@ function render(){
   const cls=['ctext','th-'+S.theme,S.justify?'jus':'',S.indent?'ind':'',isNovel?'novel':''].join(' ');
   const textBlock=`<div class="stretch" style="width:${(100/st).toFixed(3)}%;transform:scaleX(${st})"><div class="${cls}" style="column-count:${S.cols==='1'?1:2}">${isNovel?'<span class="novel-line"></span>':''}${bodyHTML()}</div></div>`;
   const cxo=cxOn();
-  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}${!cxo&&S.bg.type==='image'&&S.bg.img&&+S.bg.dim?`<div id="bgDim" style="background:${S.bg.dim<0?'#000':'#fff'};opacity:${Math.abs(S.bg.dim)/100}"></div>`:''}${!cxo&&S.bg.memo&&S.bg.type!=='html'?(S.bg.memoPat?memoPattern():'')+memoHTML():''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;margin-top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
+  c.innerHTML=`<div id="bgLayer" style="${cxo?`background:${(S.cx[S.concept]||{}).cvbg||'#f2f2f2'};overflow:hidden`:bgStyle()}">${cxo?cxBackdrop():''}</div>${!cxo&&S.bg.type==='image'&&S.bg.img?`<div id="bgOv" style="background:${S.bg.ovColor};opacity:${S.bg.ovAlpha/100}"></div>`:''}${!cxo&&S.bg.type==='image'&&S.bg.img&&+S.bg.dim?`<div id="bgDim" style="background:${S.bg.dim<0?'#000':'#fff'};opacity:${Math.abs(S.bg.dim)/100}"></div>`:''}${!cxo&&S.bg.memo&&S.bg.type!=='html'?memoHTML():''}<div id="bgHtml"></div><div id="content" class="va-${S.vAlign}">${S.concept&&S.concept!=='none'?`<div class="cwrap"><div class="cmid cx-mid">${conceptHTML()}</div></div>`:`<div class="cwrap p-${S.main.pos}">${mainImgHTML(H)}<div class="cmid"><div style="position:relative;left:${S.tx}px;margin-top:${S.ty}px;width:calc(100% + ${S.tw||0}px)">${textBlock}</div></div></div>`}</div><div id="stickers">${stickersHTML()}</div>`;
   if(!cxo&&S.bg.type==='html'){const bh=$('#bgHtml');bh.innerHTML=BGH.body;
     if(fitM){const els=[...bh.children];if(els.length===1){const r=els[0];if(r.offsetHeight<bh.clientHeight-1){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','100%','important')}if(r.offsetWidth<bh.clientWidth-1)r.style.setProperty('width','100%','important')}}}
   if(!cxo&&S.bg.type==='image'&&S.bg.img){
@@ -1397,7 +1397,7 @@ sec('set','bg','배경','03',`
     <div data-when="bg.memo:true">
       ${col('메모장 색','bg.memoColor')}${rng('바깥 여백','bg.memoInset',0,400,2,'px')}${rng('모서리 둥글기','bg.memoRadius',0,80,1,'px')}
       ${chk('아래쪽 우표 테두리','bg.memoEdge')}
-      ${chk('뒷배경에 옅은 무늬 넣기','bg.memoPat')}
+      ${chk('메모장 안에 옅은 무늬 넣기','bg.memoPat')}
       <div data-when="bg.memoPat:true">${col('무늬 색','bg.memoPatColor')}${rng('무늬 진하기','bg.memoPatA',5,100,1,'%')}</div>
       ${txt('메모장 윗글','bg.memoTitle','비워 두면 없음')}${col('윗글 색','bg.memoTitleColor')}
       <div class="note">글이 메모장 안에 들어오게 하려면 캔버스 전체 여백을 메모장 바깥 여백보다 60~80px 크게 해 주세요.</div>
